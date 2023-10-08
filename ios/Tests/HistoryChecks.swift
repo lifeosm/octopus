@@ -391,6 +391,12 @@ struct HistoryChecks {
                               stream: UUID(), token: "")
         let restoredLegacy = try JSONDecoder().decode(Receiver.self, from: JSONEncoder().encode(legacy))
         precondition(restoredLegacy.needsInitialState == nil)
+        precondition(restoredLegacy.exportPaused == nil)
+        var paused = restoredLegacy
+        paused.exportPaused = true
+        let restoredPause = try JSONDecoder().decode(Receiver.self, from: JSONEncoder().encode(paused))
+        precondition(restoredPause == paused)
+        precondition(restoredPause.stream == legacy.stream && restoredPause.exportPaused == true)
 
         func expectRecovery(_ receiver: Receiver) throws {
             do {

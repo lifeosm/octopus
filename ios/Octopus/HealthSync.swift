@@ -15,6 +15,7 @@ final class HealthSync {
         case macUnreachable
         case pairingRejected
         case health
+        case pauseNotSaved
         case other(String)
     }
 
@@ -59,8 +60,9 @@ final class HealthSync {
     var phase: Phase {
         if exporting { return .exporting(progress) }
         if let problem { return .problem(problem) }
+        if stopped { return .stopped }
         guard exportedPlan != nil else { return .ready }
-        if stopped || !hasCompletedRead || pending > 0 { return .stopped }
+        if !hasCompletedRead || pending > 0 { return .stopped }
         return recordCounts.values.contains { $0 > 0 } ? .done : .empty
     }
 
@@ -81,6 +83,7 @@ final class HealthSync {
         defer { loaded = true }
         do {
             receiver = try keychain.read()
+            stopped = receiver?.exportPaused == true
             if let receiver, let state = try storage.restore(for: receiver) {
                 show(state)
                 await observe(state.metrics)
@@ -151,18 +154,25 @@ final class HealthSync {
         queued = (plan, rescan)
         exporting = true
         problem = nil
-        stopped = false
         sentInExport = 0
         progress = .preparing
         if running { work?.cancel() } else { startNext() }
     }
 
     func stop() {
-        guard exporting else { return }
+        guard (exporting || stopped), var receiver else { return }
         queued = nil
         needsRefresh = false
         stopped = true
         work?.cancel()
+        receiver.exportPaused = true
+        do {
+            if !isFixture { try keychain.save(receiver) }
+            self.receiver = receiver
+            problem = nil
+        } catch {
+            problem = .pauseNotSaved
+        }
     }
 
     /// Sends new records for the choice that was already exported.
@@ -189,20 +199,26 @@ final class HealthSync {
 
     private func run(_ plan: ExportPlan?, rescan: Bool) async {
         do {
+            try Task.checkCancellation()
             #if OCTOPUS_UI_SMOKE
-            if let fixture, let plan { try await simulate(plan, fixture) } else { try await synchronize(plan, rescan: rescan) }
+            if let fixture, let plan {
+                stopped = false
+                try await simulate(plan, fixture)
+            } else {
+                try await synchronize(plan, rescan: rescan)
+            }
             #else
             try await synchronize(plan, rescan: rescan)
             #endif
+            try Task.checkCancellation()
             problem = nil
-            stopped = false
         } catch is CancellationError {
             // Stopped by the owner or replaced by a newer choice. Saved packets stay in the queue.
         } catch SyncError.missingState {
             loadFailed = true
             missingState = true
         } catch {
-            if queued == nil && !stopped { problem = Self.problem(for: error) }
+            if queued == nil && !Task.isCancelled { problem = Self.problem(for: error) }
         }
         running = false
         if queued == nil { exporting = false }
@@ -226,6 +242,7 @@ final class HealthSync {
 
     private func synchronize(_ plan: ExportPlan?, rescan: Bool) async throws {
         guard let receiver else { return }
+        guard plan != nil || receiver.exportPaused != true else { return }
         progress = .preparing
         var state: SyncState
         if let persisted = try storage.restore(for: receiver) {
@@ -247,13 +264,16 @@ final class HealthSync {
                               start: plan.start(earliest: source.earliestPermittedDate()), depth: plan.depth)
             try await save(state)
         }
-        if receiver.needsInitialState == true {
+        try Task.checkCancellation()
+        if receiver.needsInitialState == true || receiver.exportPaused == true || stopped {
             // Persist the established marker before sending any packet. A crash between
             // the two writes still leaves the matching state available on next launch.
             var established = receiver
             established.needsInitialState = false
+            established.exportPaused = nil
             try keychain.save(established)
             self.receiver = established
+            stopped = false
         }
         show(state)
         await observe(state.metrics)

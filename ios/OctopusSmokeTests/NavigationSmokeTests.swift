@@ -159,6 +159,7 @@ final class NavigationSmokeTests: XCTestCase {
 
         app.buttons["stop-export"].tap()
         XCTAssertTrue(app.buttons["main-action"].waitForExistence(timeout: 5))
+        XCTAssertTrue(status(contains: "Export paused").exists)
         XCTAssertFalse(status(contains: "Exporting").exists)
         XCTAssertTrue(period("2 years").isSelected)
         XCTAssertTrue(mainAction.isEnabled)

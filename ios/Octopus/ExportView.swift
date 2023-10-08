@@ -94,6 +94,8 @@ struct ExportView: View {
             ("It’s on your Mac", doneDetail, "OctopusMascot")
         case .empty:
             ("Nothing to export", "No records are visible for this period. Try a longer one or check Health access.", "OctopusExplore")
+        case .stopped where sync.stopped:
+            ("Export paused", "Octopus will wait for you to continue. Records already sent stay on your Mac.", "OctopusHealth")
         case .stopped:
             ("Export not finished", "What was sent is on your Mac. Export continues from there.", "OctopusHealth")
         case .problem(.macUnreachable):
@@ -102,6 +104,8 @@ struct ExportView: View {
             ("Your Mac needs a new code", "It no longer accepts this connection. Your metrics and period stay selected.", "OctopusPrivacy")
         case .problem(.health):
             ("Can’t read Apple Health", "Unlock this iPhone and try again.", "OctopusHealth")
+        case .problem(.pauseNotSaved):
+            ("Couldn’t save the pause", "The export stopped for this session. Save the pause before closing Octopus.", "OctopusHealth")
         case .problem(.other(let message)):
             ("Export stopped", message, "OctopusHealth")
         }
@@ -204,6 +208,8 @@ struct ExportView: View {
             .padding(14)
             .background(OctopusPalette.surface, in: .rect(cornerRadius: 26))
             .overlay { RoundedRectangle(cornerRadius: 26).strokeBorder(OctopusPalette.border) }
+        } else if phase == .problem(.pauseNotSaved) {
+            mainButton("Save pause") { sync.stop() }
         } else if !plan.isReady {
             mainButton("Choose metrics") { open(.metrics) }
         } else if phase == .problem(.pairingRejected) {

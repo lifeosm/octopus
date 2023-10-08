@@ -53,6 +53,8 @@ struct Receiver: Codable, Equatable {
     let token: String
     // Missing on legacy credentials, which must have matching sync state to resume.
     var needsInitialState: Bool? = nil
+    // Local to the pairing. Older credentials have no saved pause.
+    var exportPaused: Bool? = nil
 }
 
 struct PairingInvitation: Decodable {
