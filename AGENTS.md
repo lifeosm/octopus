@@ -21,3 +21,23 @@ Attach the exact screen, build, device class, Dynamic Type setting and expected 
 ## Illustrations
 
 Use the [mascot concept sheet and pose crops](design/mascot/README.md) as the strict reference for Octopus illustrations. Attach the sheet and the closest crop to the generation request and check the resulting character against them.
+
+## Releases
+
+A release starts at the previous signed stable tag. For the first release, read the product changes from the initial commit. Summarize changes visible to users, including the compatible indexit receiver when one has been verified. For a source release, state the Xcode and iOS requirements and which installation and receiver options are available.
+
+- Write `docs/content/changelog/vX.Y.Z.md` in English. Use the same `vX.Y.Z — Slogan.` heading in the note, the signed tag annotation, and the GitHub Release title. Keep the slogan at most 48 characters. When the note has a publication date, use UTC. The site lists stable notes newest first and provides HTML, Markdown, and JSON for each.
+- Align `MARKETING_VERSION` in the Xcode project with the tag without `v`. Run the iOS checks, the Pages build and static checks, and the Hugs Changelog preview against both catalogs. Check the versioned release page and its art if supplied.
+- The shared `docs/public/thumb.png` is the site and Hugs social image. Keep it version-neutral, 1200×630 or 2400×1260, and at most 2 MiB. A release can keep its own cover under `docs/public/art/releases/vX.Y.Z.png`. Keep the original cover of a published note.
+- Record deferred device checks in [.github/self-control.md](.github/self-control.md). A source release ships the tagged source, with no iPhone binary to download. Claims about a ready-to-use export need verification against a published indexit release.
+- Prepare the note and annotation before the signed annotated tag. The maintainer reviews one staged commit at a time, then signs and verifies the tag on `main` and pushes it. Verify the public release, its note on Pages, and both Hugs announcements after the approved release run.
+
+## GitHub Pages
+
+The Pages source, custom domain, and Enforce HTTPS setting are recorded in [.github/settings.json](.github/settings.json). The actual domain is set in GitHub Settings → Pages and must point to the repository owner's GitHub Pages hostname. On `main`, the workflow builds with `base_url` and `base_path` from `actions/configure-pages` and checks them against the repository settings. Local and PR previews get their URL from `node .github/scripts/pages.mjs site-env`. After deployment, check the public pages, assets, and the HTTP redirect.
+
+<!-- hub:changelog v1 -->
+## Changelog announcements
+
+Octopus announces stable GitHub Releases through Hugs in `octolab/changelog` and `octopot/kamil.samigullin.info`. Each catalog admits the repository through its organization’s `PUB_CHANGELOG`. The Hubs workflow runs the two publications independently through its matrix. Check the release note and image in both catalogs before tagging. A failed publication can be retried on its own; an existing announcement stays with that release.
+<!-- /hub:changelog -->

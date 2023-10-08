@@ -29,7 +29,7 @@ export default function Home() {
           </div>
         </div>
         <figure className="hero-art">
-          <Image src={asset('/art/octopus-hero.webp')} width={1280} height={853} sizes="(max-width: 760px) 94vw, 55vw" preload alt="A small coral octopus carries sleep and health tiles from a phone to an archive tray." />
+          <Image src={asset('/art/octopus-hero.webp')} width={1280} height={854} sizes="(max-width: 760px) 94vw, 55vw" preload alt="The coral Octopus mascot transfers a health card from an iPhone into a folder beside a Mac." />
           <figcaption><span className="path-dot" /> iPhone <span aria-hidden="true">→</span> indexit on Mac</figcaption>
         </figure>
       </section>
@@ -58,7 +58,8 @@ export default function Home() {
       </section>
       <section className="wrap boundary" aria-labelledby="boundary-title">
         <div className="boundary-inner">
-          <div>
+          <Image className="boundary-art" src={asset('/art/octopus-privacy.webp')} width={384} height={384} sizes="(max-width: 760px) 100px, 132px" alt="" />
+          <div className="boundary-copy">
             <h2 id="boundary-title">{home.sharing.title}</h2>
             <p>{home.sharing.text}</p>
           </div>

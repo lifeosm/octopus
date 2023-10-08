@@ -1,10 +1,12 @@
+import { releasePaths } from '../lib/releases.mjs'
 import assert from 'node:assert/strict'
 import { readFile, stat } from 'node:fs/promises'
 import { join, posix } from 'node:path'
 import { base, canonical, guides } from '../lib/site.mjs'
 
 const dist = process.argv[2] || 'dist'
-const paths = ['', 'docs/', ...guides.map(({ slug }) => `docs/${slug}/`)]
+const paths = ['', 'docs/', 'changelog/', ...guides.map(({ slug }) => `docs/${slug}/`),
+  ...(await releasePaths()).map(({ tag }) => `changelog/${tag}/`)]
 const sitemap = await readFile(join(dist, 'sitemap.xml'), 'utf8')
 const llms = await readFile(join(dist, 'llms.txt'), 'utf8')
 const escaped = value => value.replaceAll('&', '&amp;').replaceAll('"', '&quot;').replaceAll("'", '&#x27;')

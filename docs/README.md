@@ -32,3 +32,16 @@ The [Pages workflow](../.github/workflows/cd.docs.yml) builds pull requests with
 - `public/art/` holds the clay scene generated with GPT Images. The social thumbnail and mascot share its palette.
 
 Keep TypeScript 6.0.3 and Twoslash 0.3.9 together while Nextra 4.6.1 uses the synchronous Twoslash API. Revisit the pins when Nextra updates that integration.
+
+## Release history and Pages
+
+Create one Markdown note per stable tag under `content/changelog/`. The site generates the release history and its HTML, Markdown and JSON pages from those notes. Add an optional 1200×630 release cover as `public/art/releases/vX.Y.Z.png`. The site's shared social card is `public/thumb.png`.
+
+The expected production site is declared in [repository settings](../.github/settings.json). From the repository root, use the same settings for a local static build.
+
+```sh
+eval "$(node .github/scripts/pages.mjs site-env)"
+export SITE_URL BASE_PATH
+TARGET=static npm --prefix docs run build
+npm --prefix docs run check
+```

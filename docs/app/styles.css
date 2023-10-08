@@ -73,7 +73,9 @@ h2 { font-size: clamp(1.85rem, 3vw, 2.7rem); letter-spacing: -.05em; font-weight
 .connection .step-icon { background: var(--mint); }
 .sliders .step-icon circle { fill: var(--coral); }
 .step h3 { font-size: 1.25rem; letter-spacing: -.025em; }
-.step p, .boundary p { color: var(--muted); margin-top: 9px; }
+.step p, .boundary-art { width: 132px; height: auto; flex: 0 0 auto; }
+.boundary-copy { flex: 1; }
+.boundary p { color: var(--muted); margin-top: 9px; }
 .example { display: grid; grid-template-columns: minmax(220px, 33%) 1fr; gap: clamp(28px, 6vw, 78px); align-items: center; padding: 20px 0 65px; }
 .example-copy { max-width: 35rem; }
 .example-copy p { color: var(--muted); margin: 13px 0 18px; font-size: 1.08rem; }
@@ -82,6 +84,8 @@ h2 { font-size: clamp(1.85rem, 3vw, 2.7rem); letter-spacing: -.05em; font-weight
 .screen-preview figcaption { margin-top: 10px; font-size: .82rem; color: var(--muted); }
 .boundary { padding-bottom: 64px; }
 .boundary-inner { display: flex; align-items: center; justify-content: space-between; gap: 25px; border-radius: 23px; padding: 32px; background: var(--lavender); }
+.boundary-art { width: 132px; height: auto; flex: 0 0 auto; }
+.boundary-copy { flex: 1; }
 .boundary p { max-width: 36rem; }
 .footer { border-top: 1px solid var(--line); color: var(--muted); }
 .footer-inner { display: flex; align-items: center; justify-content: space-between; gap: 22px; padding-block: 27px; font-size: .9rem; }
@@ -98,6 +102,8 @@ h2 { font-size: clamp(1.85rem, 3vw, 2.7rem); letter-spacing: -.05em; font-weight
 .prose code { font-family: 'JetBrains Mono Variable', ui-monospace, monospace; font-size: .85em; }
 .prose pre { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 16px 18px; overflow-x: auto; font-size: .94rem; }
 .prose :not(pre) > code { background: var(--lavender); border-radius: 4px; padding: .1em .24em; }
+.guide-screenshot { display: block; width: min(100%, 300px); height: auto; border: 1px solid var(--line); border-radius: 24px; margin: 20px 0; }
+.release-cover { display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: 18px; margin: 20px 0; }
 .doc-end { border-top: 1px solid var(--line); margin-top: 38px; padding-top: 18px; display: flex; gap: 16px; flex-wrap: wrap; }
 .doc-next { margin-left: auto; }
 
@@ -112,12 +118,13 @@ h2 { font-size: clamp(1.85rem, 3vw, 2.7rem); letter-spacing: -.05em; font-weight
   .hero h1 { text-wrap: pretty; }
   .hero-art { border-radius: 20px; }
   .top-inner { min-height: 62px; }
-  .top-inner nav { gap: 13px; }
+  .top-inner nav { gap: 6px 13px; flex-wrap: wrap; justify-content: flex-end; }
   .top-inner nav a { font-size: .86rem; }
   .steps { grid-template-columns: 1fr; gap: 10px; }
   .example { grid-template-columns: 1fr; gap: 25px; padding: 0 0 48px; }
   .example-copy { grid-row: 1; }
   .screen-preview { width: min(100%, 240px); }
+  .boundary-art { width: 100px; }
   .boundary-inner, .footer-inner { align-items: flex-start; flex-direction: column; }
   .doc-shell { grid-template-columns: 1fr; gap: 22px; padding-block: 24px 48px; }
   .doc-menu { position: static; display: flex; flex-wrap: wrap; gap: 4px; }

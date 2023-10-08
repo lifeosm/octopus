@@ -1,3 +1,4 @@
+import { readReleases } from '../../lib/releases.mjs'
 import { md, readGuide } from '../../lib/content.mjs'
 import { canonical, guides, site } from '../../lib/site.mjs'
 
@@ -8,5 +9,6 @@ export async function GET() {
     const { title, description } = await readGuide(slug)
     return `- [${title}](${canonical(`docs/${slug}/index.md`)}): ${description}`
   }))
-  return md(`# ${site.name}\n\n> ${site.description}\n\n## Guides\n\n${docs.join('\n')}`)
+  const releases = (await readReleases()).map(({ title, path }) => `- [${title}](${canonical(`${path}index.md`)})`)
+  return md(`# ${site.name}\n\n> ${site.description}\n\n## Guides\n\n${docs.join('\n')}\n\n## Release history\n\n- [All releases](${canonical('changelog/index.md')})\n${releases.join('\n')}`)
 }

@@ -11,7 +11,7 @@ export const metadata = {
   openGraph: {
     siteName: site.name,
     type: 'website',
-    images: [{ url: canonical('thumb.png'), width: 1200, height: 630, alt: 'A clay octopus moving data tiles from an iPhone to an archive' }],
+    images: [{ url: canonical('thumb.png'), width: 1200, height: 630, alt: 'Octopus, the Apple Health companion for iPhone' }],
   },
   twitter: { card: 'summary_large_image' },
 }
@@ -29,6 +29,7 @@ export default function Root({ children }) {
             </Link>
             <nav aria-label="Primary">
               <Link href="/docs/">Guide</Link>
+              <Link href="/changelog/">Releases</Link>
               <Link href="/docs/privacy/">Your data</Link>
               <a href={site.repo}>GitHub <span aria-hidden="true">↗</span></a>
             </nav>
