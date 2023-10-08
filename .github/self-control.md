@@ -1,0 +1,4 @@
+# Deferred validation
+
+- [Octopus iOS](../ios/README.md) on a physical iPhone. The signed foreground build was installed and opened. Verify the permission prompt, old and recent coverage, permission expansion, a night chart, QR or JSON pairing, and sync after closing and reopening Octopus. After an approved app update, verify that the existing pairing can import earlier records without replacing its stream or duplicating already accepted records. Use synthetic or on-device inspection and report only aggregate pass/fail.
+- [HealthKit background delivery](../ios/Background.xcconfig). After validating foreground sync, build with a profile that includes the background delivery entitlement. On a physical device verify that an update reaches the Mac after a background wake and that an unavailable receiver or locked HealthKit store leaves the exact pending packet available for retry. If the profile lacks the entitlement, use the default foreground build.

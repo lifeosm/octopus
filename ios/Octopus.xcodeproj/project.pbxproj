@@ -1,0 +1,410 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 56;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		00000000000000000000001E /* History.swift in Sources */ = {isa = PBXBuildFile; fileRef = 000000000000000000000014 /* History.swift */; };
+		00000000000000000000001F /* HealthSource.swift in Sources */ = {isa = PBXBuildFile; fileRef = 000000000000000000000015 /* HealthSource.swift */; };
+		000000000000000000000020 /* OctopusApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 000000000000000000000016 /* OctopusApp.swift */; };
+		000000000000000000000022 /* Pairing.swift in Sources */ = {isa = PBXBuildFile; fileRef = 000000000000000000000018 /* Pairing.swift */; };
+		000000000000000000000023 /* ConnectView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 000000000000000000000019 /* ConnectView.swift */; };
+		000000000000000000000024 /* Outbox.swift in Sources */ = {isa = PBXBuildFile; fileRef = 00000000000000000000001A /* Outbox.swift */; };
+		000000000000000000000025 /* SyncPlanning.swift in Sources */ = {isa = PBXBuildFile; fileRef = 00000000000000000000001B /* SyncPlanning.swift */; };
+		000000000000000000000026 /* HealthSync.swift in Sources */ = {isa = PBXBuildFile; fileRef = 00000000000000000000001C /* HealthSync.swift */; };
+		000000000000000000000045 /* NavigationSmokeTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 000000000000000000000044 /* NavigationSmokeTests.swift */; };
+		000000000000000000000054 /* OctopusStyle.swift in Sources */ = {isa = PBXBuildFile; fileRef = 000000000000000000000051 /* OctopusStyle.swift */; };
+		000000000000000000000055 /* OctopusDemo.swift in Sources */ = {isa = PBXBuildFile; fileRef = 000000000000000000000052 /* OctopusDemo.swift */; };
+		000000000000000000000056 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 000000000000000000000053 /* Assets.xcassets */; };
+		000000000000000000000071 /* ExportPlan.swift in Sources */ = {isa = PBXBuildFile; fileRef = 000000000000000000000061 /* ExportPlan.swift */; };
+		000000000000000000000072 /* ExportView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 000000000000000000000062 /* ExportView.swift */; };
+		000000000000000000000073 /* MetricsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 000000000000000000000063 /* MetricsView.swift */; };
+		000000000000000000000074 /* MacView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 000000000000000000000064 /* MacView.swift */; };
+		000000000000000000000075 /* PreviewView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 000000000000000000000065 /* PreviewView.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXFileReference section */
+		000000000000000000000006 /* Octopus.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Octopus.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		000000000000000000000014 /* History.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = History.swift; sourceTree = "<group>"; };
+		000000000000000000000015 /* HealthSource.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HealthSource.swift; sourceTree = "<group>"; };
+		000000000000000000000016 /* OctopusApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OctopusApp.swift; sourceTree = "<group>"; };
+		000000000000000000000017 /* Octopus.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = Octopus.entitlements; sourceTree = "<group>"; };
+		000000000000000000000018 /* Pairing.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Pairing.swift; sourceTree = "<group>"; };
+		000000000000000000000019 /* ConnectView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ConnectView.swift; sourceTree = "<group>"; };
+		00000000000000000000001A /* Outbox.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Outbox.swift; sourceTree = "<group>"; };
+		00000000000000000000001B /* SyncPlanning.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SyncPlanning.swift; sourceTree = "<group>"; };
+		00000000000000000000001C /* HealthSync.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HealthSync.swift; sourceTree = "<group>"; };
+		00000000000000000000001D /* OctopusBackground.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = OctopusBackground.entitlements; sourceTree = "<group>"; };
+		000000000000000000000042 /* OctopusSmokeTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = OctopusSmokeTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		000000000000000000000044 /* NavigationSmokeTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NavigationSmokeTests.swift; sourceTree = "<group>"; };
+		000000000000000000000051 /* OctopusStyle.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OctopusStyle.swift; sourceTree = "<group>"; };
+		000000000000000000000052 /* OctopusDemo.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OctopusDemo.swift; sourceTree = "<group>"; };
+		000000000000000000000053 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		000000000000000000000061 /* ExportPlan.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ExportPlan.swift; sourceTree = "<group>"; };
+		000000000000000000000062 /* ExportView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ExportView.swift; sourceTree = "<group>"; };
+		000000000000000000000063 /* MetricsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MetricsView.swift; sourceTree = "<group>"; };
+		000000000000000000000064 /* MacView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MacView.swift; sourceTree = "<group>"; };
+		000000000000000000000065 /* PreviewView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PreviewView.swift; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		000000000000000000000008 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		000000000000000000000003 = {
+			isa = PBXGroup;
+			children = (
+				000000000000000000000004 /* Octopus */,
+				000000000000000000000043 /* OctopusSmokeTests */,
+				000000000000000000000005 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		000000000000000000000004 /* Octopus */ = {
+			isa = PBXGroup;
+			children = (
+				000000000000000000000014 /* History.swift */,
+				000000000000000000000015 /* HealthSource.swift */,
+				000000000000000000000016 /* OctopusApp.swift */,
+				000000000000000000000017 /* Octopus.entitlements */,
+				000000000000000000000018 /* Pairing.swift */,
+				000000000000000000000019 /* ConnectView.swift */,
+				00000000000000000000001A /* Outbox.swift */,
+				00000000000000000000001B /* SyncPlanning.swift */,
+				00000000000000000000001C /* HealthSync.swift */,
+				00000000000000000000001D /* OctopusBackground.entitlements */,
+				000000000000000000000051 /* OctopusStyle.swift */,
+				000000000000000000000052 /* OctopusDemo.swift */,
+				000000000000000000000061 /* ExportPlan.swift */,
+				000000000000000000000062 /* ExportView.swift */,
+				000000000000000000000063 /* MetricsView.swift */,
+				000000000000000000000064 /* MacView.swift */,
+				000000000000000000000065 /* PreviewView.swift */,
+				000000000000000000000053 /* Assets.xcassets */,
+			);
+			path = Octopus;
+			sourceTree = "<group>";
+		};
+		000000000000000000000005 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				000000000000000000000006 /* Octopus.app */,
+				000000000000000000000042 /* OctopusSmokeTests.xctest */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		000000000000000000000043 /* OctopusSmokeTests */ = {
+			isa = PBXGroup;
+			children = (000000000000000000000044 /* NavigationSmokeTests.swift */,);
+			path = OctopusSmokeTests;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		000000000000000000000002 /* Octopus */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 00000000000000000000000B /* Build configuration list for PBXNativeTarget "Octopus" */;
+			buildPhases = (
+				000000000000000000000007 /* Sources */,
+				000000000000000000000008 /* Frameworks */,
+				000000000000000000000057 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = Octopus;
+			productName = Octopus;
+			productReference = 000000000000000000000006 /* Octopus.app */;
+			productType = "com.apple.product-type.application";
+		};
+		000000000000000000000041 /* OctopusSmokeTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 000000000000000000000047 /* Build configuration list for OctopusSmokeTests */;
+			buildPhases = (000000000000000000000046 /* Sources */,);
+			buildRules = ();
+			dependencies = (00000000000000000000004C /* PBXTargetDependency */,);
+			name = OctopusSmokeTests;
+			productName = OctopusSmokeTests;
+			productReference = 000000000000000000000042 /* OctopusSmokeTests.xctest */;
+			productType = "com.apple.product-type.bundle.ui-testing";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		000000000000000000000001 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				LastUpgradeCheck = 2730;
+				TargetAttributes = {
+					000000000000000000000041 = {
+						TestTargetID = 000000000000000000000002;
+					};
+					000000000000000000000002 = {
+						SystemCapabilities = {
+							com.apple.HealthKit = {
+								enabled = 1;
+							};
+						};
+					};
+				};
+			};
+			buildConfigurationList = 00000000000000000000000A /* Build configuration list for PBXProject "Octopus" */;
+			compatibilityVersion = "Xcode 14.0";
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				Base,
+			);
+			mainGroup = 000000000000000000000003;
+			productRefGroup = 000000000000000000000005 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				000000000000000000000002 /* Octopus */,
+				000000000000000000000041 /* OctopusSmokeTests */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		000000000000000000000057 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (000000000000000000000056 /* Assets.xcassets in Resources */,);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		000000000000000000000007 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				00000000000000000000001E /* History.swift in Sources */,
+				00000000000000000000001F /* HealthSource.swift in Sources */,
+				000000000000000000000020 /* OctopusApp.swift in Sources */,
+				000000000000000000000022 /* Pairing.swift in Sources */,
+				000000000000000000000023 /* ConnectView.swift in Sources */,
+				000000000000000000000024 /* Outbox.swift in Sources */,
+				000000000000000000000025 /* SyncPlanning.swift in Sources */,
+				000000000000000000000026 /* HealthSync.swift in Sources */,
+				000000000000000000000071 /* ExportPlan.swift in Sources */,
+				000000000000000000000072 /* ExportView.swift in Sources */,
+				000000000000000000000073 /* MetricsView.swift in Sources */,
+				000000000000000000000074 /* MacView.swift in Sources */,
+				000000000000000000000075 /* PreviewView.swift in Sources */,
+				000000000000000000000055 /* OctopusDemo.swift in Sources */,
+				000000000000000000000054 /* OctopusStyle.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		000000000000000000000046 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (000000000000000000000045 /* NavigationSmokeTests.swift in Sources */,);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXContainerItemProxy section */
+		00000000000000000000004D /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 000000000000000000000001 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 000000000000000000000002;
+			remoteInfo = Octopus;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXTargetDependency section */
+		00000000000000000000004C /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 000000000000000000000002 /* Octopus */;
+			targetProxy = 00000000000000000000004D /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		00000000000000000000000C /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				IPHONEOS_DEPLOYMENT_TARGET = 27.0;
+				SDKROOT = iphoneos;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 6.0;
+			};
+			name = Debug;
+		};
+		00000000000000000000000D /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				IPHONEOS_DEPLOYMENT_TARGET = 27.0;
+				SDKROOT = iphoneos;
+				SWIFT_VERSION = 6.0;
+			};
+			name = Release;
+		};
+		00000000000000000000000E /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = Octopus/Octopus.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = Octopus;
+				INFOPLIST_KEY_NSCameraUsageDescription = "Octopus uses the camera to scan the Mac receiver invitation.";
+				INFOPLIST_KEY_NSHealthShareUsageDescription = "Octopus reads the health metrics you select to show your history and nighttime charts. You can choose to send these metrics over your local network to the Mac you pair.";
+				INFOPLIST_KEY_NSLocalNetworkUsageDescription = "Octopus connects to the indexit receiver you select on your local network.";
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				MARKETING_VERSION = 0.1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = org.octolab.octopus;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Debug;
+		};
+		00000000000000000000000F /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = Octopus/Octopus.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = Octopus;
+				INFOPLIST_KEY_NSCameraUsageDescription = "Octopus uses the camera to scan the Mac receiver invitation.";
+				INFOPLIST_KEY_NSHealthShareUsageDescription = "Octopus reads the health metrics you select to show your history and nighttime charts. You can choose to send these metrics over your local network to the Mac you pair.";
+				INFOPLIST_KEY_NSLocalNetworkUsageDescription = "Octopus connects to the indexit receiver you select on your local network.";
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				MARKETING_VERSION = 0.1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = org.octolab.octopus;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Release;
+		};
+		00000000000000000000004A /* Smoke */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				IPHONEOS_DEPLOYMENT_TARGET = 27.0;
+				SDKROOT = iphoneos;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 6.0;
+			};
+			name = Smoke;
+		};
+		00000000000000000000004B /* Smoke */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				ENABLE_DEBUG_DYLIB = NO;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = "Octopus Smoke";
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				MARKETING_VERSION = 0.1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = org.octolab.octopus.smoke;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = OCTOPUS_UI_SMOKE;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Smoke;
+		};
+		000000000000000000000048 /* Smoke */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				GENERATE_INFOPLIST_FILE = YES;
+				PRODUCT_BUNDLE_IDENTIFIER = org.octolab.octopus.smoketests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				TARGETED_DEVICE_FAMILY = 1;
+				TEST_TARGET_NAME = Octopus;
+			};
+			name = Smoke;
+		};
+		000000000000000000000049 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				GENERATE_INFOPLIST_FILE = YES;
+				PRODUCT_BUNDLE_IDENTIFIER = org.octolab.octopus.smoketests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				TARGETED_DEVICE_FAMILY = 1;
+				TEST_TARGET_NAME = Octopus;
+			};
+			name = Debug;
+		};
+		00000000000000000000004E /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				GENERATE_INFOPLIST_FILE = YES;
+				PRODUCT_BUNDLE_IDENTIFIER = org.octolab.octopus.smoketests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				TARGETED_DEVICE_FAMILY = 1;
+				TEST_TARGET_NAME = Octopus;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		00000000000000000000000A /* Build configuration list for PBXProject "Octopus" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				00000000000000000000000C /* Debug */,
+				00000000000000000000000D /* Release */,
+				00000000000000000000004A /* Smoke */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		00000000000000000000000B /* Build configuration list for PBXNativeTarget "Octopus" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				00000000000000000000000E /* Debug */,
+				00000000000000000000000F /* Release */,
+				00000000000000000000004B /* Smoke */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		000000000000000000000047 /* Build configuration list for OctopusSmokeTests */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				000000000000000000000049 /* Debug */,
+				00000000000000000000004E /* Release */,
+				000000000000000000000048 /* Smoke */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Smoke;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = 000000000000000000000001 /* Project object */;
+}
