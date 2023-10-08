@@ -1,0 +1,20 @@
+---
+title: Troubleshooting
+description: Check permissions, restore a connection, or resume after an interruption.
+---
+
+## I can’t see earlier records
+
+Check the period on the export screen. If Octopus shows **History limited by iOS**, open Health, tap your profile, then **Apps → Octopus**, and share all recorded data. Export again after that. If a metric is still incomplete, open **Mac** on the export screen and tap **Read Apple Health again**.
+
+## I can’t connect to indexit
+
+Check that the Mac receiver is running and both devices are on the same local network. Confirm that iOS allows Local Network access for Octopus. Start the Mac receiver at the original private address to reuse its pairing. If the IP address or certificate changed, create a fresh invitation and pair again.
+
+## The QR code expired
+
+On the Mac, select **New pairing QR** in the Apple Health dashboard. If you started the receiver in a terminal, restart it with `--pair`. Scan within five minutes. If the scanner cannot open, allow **Camera** access for Octopus in iPhone Settings and close any Mac window mirroring the iPhone screen before retrying.
+
+## Updates stopped arriving
+
+Open Octopus and tap **Check for new records** while the receiver is available. Tap **Mac** to see the last receipt and the packets waiting. A build with the HealthKit background delivery entitlement can be woken by iOS. The schedule depends on iOS, device lock state and access to the Mac. The default build syncs while Octopus is open.

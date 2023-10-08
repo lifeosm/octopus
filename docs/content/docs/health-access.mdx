@@ -1,0 +1,22 @@
+---
+title: Health access
+description: Review what Octopus can read and choose the dates to include before you export.
+---
+
+## Pick your metrics
+
+Choose weight, sleep stages and optional nighttime readings such as heart rate, respiratory rate, blood oxygen, wrist temperature and HRV. Available records depend on your devices and what they have stored in Apple Health. HRV SDNN and RMSSD are separate metrics. Octopus shows HealthKit readings and sleep stages. Apple’s Sleep Score does not have a public HealthKit type.
+
+**Select all** and **Deselect all** change every metric with one tap. Nighttime readings need Sleep, so they switch together with it.
+
+## Choose the dates
+
+HealthKit permissions and the Octopus period serve different purposes. In the Apple Health sheet, iOS asks whether to share the past 30 days or all recorded data. Choose **All Recorded Data** to use any period later. In Octopus, pick the last 30 days, one year, two years, all history, or a start date.
+
+One choice of metrics and period applies to the preview and the export. Change it whenever you want, including during an export. A longer period sends only the records your Mac does not have. A shorter one removes nothing from your Mac.
+
+## Read the coverage
+
+Coverage shows the dates and number of visible records for each metric. If iOS limits the history, Octopus shows the known available date. An empty chart can mean no records are visible for the current period or permission. Sleep shows the number of nights.
+
+Octopus shows absolute wrist temperature. The Apple Health screen may show a difference from your usual temperature. [HealthKit wrist temperature](https://developer.apple.com/documentation/healthkit/hkquantitytypeidentifier/applesleepingwristtemperature)

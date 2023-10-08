@@ -1,0 +1,20 @@
+---
+title: Your data
+description: Know what stays on your iPhone, what goes to your Mac, and how to stop a connection.
+---
+
+## On your iPhone
+
+Octopus requests read access only for the Apple Health types you select. A preview of coverage or nights stays on your iPhone. When you tap **Export to Mac**, the app queues your selected records locally until the receiver acknowledges them. It sends only nighttime readings for the optional vitals that you selected.
+
+You can review or revoke read access through Apple Health. Clearing access can limit subsequent reads. Copies already delivered to your Mac remain there.
+
+## On your Mac
+
+Octopus checks the receiver’s TLS certificate against the invitation. It sends data directly to that receiver over the local network. indexit saves the received records in its local Health store. Your JSONL, TSV and Markdown exports are copies, so keep them private too.
+
+## Stop sharing
+
+Tap **Stop** during an export to pause it until you explicitly resume. A request already sent may still reach the Mac. Changing the metrics or period does not clear the existing queue.
+
+Tap **Mac** on the export screen, then **Disconnect Mac** to disconnect and clear the phone’s pairing. On your Mac, use `indexit apple health pairs` to identify the pairing and `indexit apple health revoke STREAM` to stop future submissions from that pairing. Revocation preserves your local archive. Manage exports on each device separately.

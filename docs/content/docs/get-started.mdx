@@ -1,0 +1,22 @@
+---
+title: Get started
+description: Run Octopus on your iPhone, connect your Mac, and export the history you choose.
+---
+
+## Run Octopus on iPhone
+
+Open `ios/Octopus.xcodeproj` in Xcode 27.3 or newer. Connect an iPhone running iOS 27 or newer and enable Developer Mode. Select your Apple development team under **Signing & Capabilities**, choose the phone, and run **Octopus**. The first release provides source code for building and running Octopus from Xcode.
+
+If the phone asks for developer trust, choose your signing account under **Settings → General → VPN & Device Management**, then open Octopus again. Follow the Apple instructions for [Developer Mode](https://developer.apple.com/documentation/xcode/enabling-developer-mode-on-a-device).
+
+## Export your history
+
+Export requires a build of indexit that includes Apple Health sync. Octopus leads you through three steps. The button at the bottom is always the next one.
+
+1. **Connect.** Start the receiver in indexit on your Mac and tap **Scan QR code**. See the [sync guide](../sync/) for the Mac side.
+2. **Metrics.** Keep all metrics or tap **Deselect all** and pick a few. Tap **Continue**.
+3. **Export.** Pick a period and tap **Export to Mac**. When Apple Health asks for access, choose **Select All** and **All Recorded Data**.
+
+## Look before you connect
+
+Tap **Look at your data on this iPhone first** to see coverage and nights without a Mac. The preview stays on the iPhone.

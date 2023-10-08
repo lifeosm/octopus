@@ -1,0 +1,33 @@
+---
+title: Sync with indexit
+description: Pair with your Mac once, choose metrics and a period, and send records over your local network.
+---
+
+## Start the receiver on Mac
+
+Use a build of indexit with Apple Health sync. Connect the Mac and iPhone to the same trusted network. On the Mac, open [the local dashboard](http://indexit.localhost:17840/), open **Apple → Apple Health**, select the address on that network, and click **Show pairing QR**.
+
+From a terminal, you can also start the receiver with the Mac’s private address.
+
+```sh
+indexit apple health receive --listen 192.168.1.20:17844 --pair
+```
+
+## Connect and export
+
+In Octopus, tap **Scan QR code** and point the iPhone at the code. Allow Local Network access if iOS asks. Treat the single-use invitation as private. Choose the metrics, pick a period and tap **Export to Mac**.
+
+The screen shows what Octopus is reading and sending. Tap **Stop** to pause export until you continue it manually. A packet already sent may still reach your Mac. Changing the period or metrics keeps records in the existing queue, which is sent before the new selection is read.
+
+For subsequent sessions, keep the receiver at the same address and open Octopus. New records follow for the same choice after you resume a paused export. If you start the receiver in a terminal, omit `--pair`. To bring in earlier records or other metrics, change the choice and export again. The records join the same import.
+
+## Work with your records
+
+```sh
+indexit apple health metrics --synced
+indexit apple health list --synced --metric BodyMass --limit 10
+indexit apple health export --synced --metric SleepAnalysis -f markdown
+indexit tui apple health --synced
+```
+
+Use `--from` and `--to` to pick a date range in indexit and `-o DIR` to save an export. For example, pipe JSONL to `fx` or use ID-first TSV with `fzf`.
