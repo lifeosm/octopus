@@ -1,0 +1,117 @@
+name: CI
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+  workflow_call:
+    inputs:
+      tag:
+        description: Stable release tag to validate.
+        type: string
+        required: true
+      commit:
+        description: Commit verified against the signed tag by Release.
+        type: string
+        required: true
+    outputs:
+      title:
+        value: ${{ jobs.hub-check.outputs.title }}
+      body:
+        value: ${{ jobs.hub-check.outputs.body }}
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ inputs.tag || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  ios:
+    name: iOS checks
+    runs-on: xcode-27
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ inputs.commit || github.sha }}
+          persist-credentials: false
+      - name: Test history and sync
+        run: ios/Tests/run.sh
+      - name: Build the unsigned iPhone app
+        run: |
+          xcodebuild -project ios/Octopus.xcodeproj -scheme Octopus -configuration Release \
+            -destination 'generic/platform=iOS' -derivedDataPath "$RUNNER_TEMP/octopus" \
+            CODE_SIGNING_ALLOWED=NO -quiet build
+      - name: Verify the release app version
+        if: inputs.tag
+        env:
+          TAG: ${{ inputs.tag }}
+        run: |
+          app="$RUNNER_TEMP/octopus/Build/Products/Release-iphoneos/Octopus.app"
+          version="$(/usr/libexec/PlistBuddy -c 'Print CFBundleShortVersionString' "$app/Info.plist")"
+          test "v$version" = "$TAG"
+      - name: Run isolated UI smoke
+        run: |
+          xcodebuild -project ios/Octopus.xcodeproj -scheme OctopusSmoke \
+            -destination 'platform=iOS Simulator,name=iPhone 18 Pro Max,OS=latest' \
+            -derivedDataPath "$RUNNER_TEMP/octopus-smoke" -parallel-testing-enabled NO \
+            CODE_SIGNING_ALLOWED=NO -quiet test
+
+  hub-check:
+    name: Hugs Changelog check
+    runs-on: ubuntu-24.04
+    outputs:
+      title: ${{ steps.note.outputs.title }}
+      body: ${{ steps.body.outputs.body }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ inputs.commit || github.sha }}
+          persist-credentials: false
+      - name: Resolve the stable note to check
+        id: release-note
+        env:
+          TAG: ${{ inputs.tag }}
+        run: |
+          if [ -z "$TAG" ]; then
+            TAG=$(printf '%s\n' docs/content/changelog/v*.md |
+              sed -nE 's|^docs/content/changelog/(v[0-9]+\.[0-9]+\.[0-9]+)\.md$|\1|p' | sort -V | tail -n 1)
+          fi
+          test -n "$TAG"
+          printf 'tag=%s\n' "$TAG" >> "$GITHUB_OUTPUT"
+      # hub:check:changelog v1
+      - name: Check the release note and card
+        id: note
+        uses: octomation/changelog-action@1cf1b8e90ee61ee4738d890470eeff6db8a1467d # v0.5.0
+        with:
+          command: check
+          source-tag: ${{ steps.release-note.outputs.tag }}
+          kind: app
+          catalog-repository: octolab/changelog
+          notes-url: 'https://octopus.octolab.org/changelog/{tag}/'
+      # /hub:check:changelog
+      # hub:check:personal-changelog v1
+      - name: Check the note for Kamil’s Changelog
+        uses: octomation/changelog-action@1cf1b8e90ee61ee4738d890470eeff6db8a1467d # v0.5.0
+        with:
+          command: check
+          source-tag: ${{ steps.release-note.outputs.tag }}
+          kind: app
+          catalog-repository: octopot/kamil.samigullin.info
+          notes-url: 'https://octopus.octolab.org/changelog/{tag}/'
+      # /hub:check:personal-changelog
+      - name: Pass the checked body to CD
+        if: inputs.tag
+        id: body
+        env:
+          BODY_FILE: ${{ steps.note.outputs.body-file }}
+        run: |
+          delimiter="$(openssl rand -hex 16)"
+          {
+            printf 'body<<%s\n' "$delimiter"
+            cat "$BODY_FILE"
+            printf '\n%s\n' "$delimiter"
+          } >> "$GITHUB_OUTPUT"

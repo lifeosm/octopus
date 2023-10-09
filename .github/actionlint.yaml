@@ -1,0 +1,3 @@
+# GitHub-hosted Xcode image. Remove when actionlint recognizes it.
+self-hosted-runner:
+  labels: [xcode-27]

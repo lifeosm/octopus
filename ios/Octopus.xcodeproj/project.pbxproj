@@ -273,7 +273,7 @@
 				INFOPLIST_KEY_NSHealthShareUsageDescription = "Octopus reads the health metrics you select to show your history and nighttime charts. You can choose to send these metrics over your local network to the Mac you pair.";
 				INFOPLIST_KEY_NSLocalNetworkUsageDescription = "Octopus connects to the indexit receiver you select on your local network.";
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
-				MARKETING_VERSION = 0.1.0;
+				MARKETING_VERSION = 0.0.1;
 				PRODUCT_BUNDLE_IDENTIFIER = org.octolab.octopus;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
@@ -295,7 +295,7 @@
 				INFOPLIST_KEY_NSHealthShareUsageDescription = "Octopus reads the health metrics you select to show your history and nighttime charts. You can choose to send these metrics over your local network to the Mac you pair.";
 				INFOPLIST_KEY_NSLocalNetworkUsageDescription = "Octopus connects to the indexit receiver you select on your local network.";
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
-				MARKETING_VERSION = 0.1.0;
+				MARKETING_VERSION = 0.0.1;
 				PRODUCT_BUNDLE_IDENTIFIER = org.octolab.octopus;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
@@ -323,7 +323,7 @@
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_KEY_CFBundleDisplayName = "Octopus Smoke";
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
-				MARKETING_VERSION = 0.1.0;
+				MARKETING_VERSION = 0.0.1;
 				PRODUCT_BUNDLE_IDENTIFIER = org.octolab.octopus.smoke;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";

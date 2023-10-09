@@ -1,0 +1,100 @@
+# hub:cd.hub v1
+name: Hubs
+
+on:
+  workflow_call:
+    inputs:
+      tag:
+        type: string
+        required: true
+    secrets:
+      OCTOLAB_RELEASER_CLIENT_ID:
+        required: true
+      OCTOLAB_RELEASER_KEY:
+        required: true
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Published stable tag to announce again.
+        type: string
+        required: true
+
+permissions:
+  contents: read
+
+concurrency:
+  group: octopus-changelog-${{ inputs.tag }}
+  cancel-in-progress: false
+
+jobs:
+  links:
+    if: github.ref == 'refs/heads/main'
+    name: Links
+    runs-on: ubuntu-24.04
+    outputs:
+      links: ${{ steps.merge.outputs.links }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: refs/tags/${{ inputs.tag }}
+          persist-credentials: false
+      # hub:links begin
+      # hub:link:changelog v1
+      - name: Link OctoLab Changelog
+        uses: octomation/changelog-action@1cf1b8e90ee61ee4738d890470eeff6db8a1467d # v0.5.0
+        with:
+          command: link
+          tag: ${{ inputs.tag }}
+          catalog-repository: octolab/changelog
+          notes-url: 'https://octopus.octolab.org/changelog/{tag}/'
+          link-file: .hub-links/changelog.json
+      # /hub:link:changelog
+      # hub:link:personal-changelog v1
+      - name: Link Kamil’s Changelog
+        uses: octomation/changelog-action@1cf1b8e90ee61ee4738d890470eeff6db8a1467d # v0.5.0
+        with:
+          command: link
+          tag: ${{ inputs.tag }}
+          catalog-repository: octopot/kamil.samigullin.info
+          notes-url: 'https://octopus.octolab.org/changelog/{tag}/'
+          link-file: .hub-links/personal-changelog.json
+      # /hub:link:personal-changelog
+      # hub:links end
+      - name: Merge the links
+        id: merge
+        run: |
+          links=$(jq -cs '.' .hub-links/changelog.json .hub-links/personal-changelog.json)
+          printf 'links=%s\n' "$links" >> "$GITHUB_OUTPUT"
+
+  # hub:publish:changelog v1
+  changelog:
+    if: github.ref == 'refs/heads/main'
+    name: Changelog (${{ matrix.owner }}/${{ matrix.repo }})
+    needs: links
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { owner: octolab, repo: changelog }
+          - { owner: octopot, repo: kamil.samigullin.info }
+    steps:
+      - name: Mint the publishing token
+        id: token
+        uses: actions/create-github-app-token@acaece7d8da19e4b5d04e168913c70a76932682e # v3.5.0
+        with:
+          client-id: ${{ secrets.OCTOLAB_RELEASER_CLIENT_ID }}
+          private-key: ${{ secrets.OCTOLAB_RELEASER_KEY }}
+          owner: ${{ matrix.owner }}
+          repositories: ${{ matrix.repo }}
+      - name: Announce the stable release
+        uses: octomation/changelog-action@1cf1b8e90ee61ee4738d890470eeff6db8a1467d # v0.5.0
+        with:
+          command: publish
+          tag: ${{ inputs.tag }}
+          kind: app
+          catalog-repository: ${{ matrix.owner }}/${{ matrix.repo }}
+          notes-url: 'https://octopus.octolab.org/changelog/{tag}/'
+          links: ${{ needs.links.outputs.links }}
+          token: ${{ steps.token.outputs.token }}
+  # /hub:publish:changelog

@@ -1,0 +1,98 @@
+name: Release
+
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Signed stable tag on main.
+        type: string
+        required: true
+
+permissions:
+  contents: read
+
+concurrency:
+  group: octopus-release
+  cancel-in-progress: false
+
+jobs:
+  preflight:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    outputs:
+      commit: ${{ steps.tag.outputs.commit }}
+      oid: ${{ steps.tag.outputs.oid }}
+      title: ${{ steps.tag.outputs.title }}
+    env:
+      GH_TOKEN: ${{ github.token }}
+      TAG: ${{ inputs.tag }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Verify the signed source tag and published release note
+        id: tag
+        shell: bash
+        run: |
+          set -euo pipefail
+          version='^v(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)$'
+          [[ "$TAG" =~ $version ]]
+          oid="$(gh api "repos/$GITHUB_REPOSITORY/git/ref/tags/$TAG" \
+            --jq '.object | select(.type == "tag") | .sha')"
+          test -n "$oid"
+          tagged_commit="$(gh api "repos/$GITHUB_REPOSITORY/git/tags/$oid" \
+            | jq -er --arg tag "$TAG" 'select(.tag == $tag and .verification.verified and .object.type == "commit") | .object.sha')"
+          test -n "$tagged_commit"
+          git merge-base --is-ancestor "$tagged_commit" HEAD
+          site="$(jq -er '.pages.cname | "https://\(.)/"' .github/settings.json)"
+          url="${site}changelog/$TAG/"
+          title="$(curl --fail --silent --show-error --retry 3 "${url}index.json" |
+            jq -er --arg tag "$TAG" --arg url "$url" 'select(.tag == $tag and .url == $url) | .title')"
+          printf 'commit=%s\noid=%s\ntitle=%s\n' "$tagged_commit" "$oid" "$title" >> "$GITHUB_OUTPUT"
+
+  check:
+    needs: preflight
+    uses: ./.github/workflows/ci.yml
+    with:
+      tag: ${{ inputs.tag }}
+      commit: ${{ needs.preflight.outputs.commit }}
+
+  release:
+    needs: [preflight, check]
+    runs-on: ubuntu-24.04
+    environment: release
+    permissions:
+      contents: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      TAG: ${{ inputs.tag }}
+      TITLE: ${{ needs.check.outputs.title }}
+      BODY: ${{ needs.check.outputs.body }}
+      TAG_OID: ${{ needs.preflight.outputs.oid }}
+      SITE_TITLE: ${{ needs.preflight.outputs.title }}
+    steps:
+      - name: Publish or verify the immutable source release
+        run: |
+          set -euo pipefail
+          test -n "$TITLE"
+          test "$TITLE" = "$SITE_TITLE"
+          current_oid="$(gh api "repos/$GITHUB_REPOSITORY/git/ref/tags/$TAG" --jq '.object.sha')"
+          test "$current_oid" = "$TAG_OID"
+          if ! gh release view "$TAG" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            test -n "$BODY"
+            printf '%s\n' "$BODY" > "$RUNNER_TEMP/notes.md"
+            gh release create "$TAG" --repo "$GITHUB_REPOSITORY" --verify-tag \
+              --title "$TITLE" --notes-file "$RUNNER_TEMP/notes.md"
+          fi
+          gh release view "$TAG" --repo "$GITHUB_REPOSITORY" --json isDraft,isImmutable,isPrerelease,name |
+            jq -e --arg title "$TITLE" '.isImmutable and ((.isDraft or .isPrerelease) | not) and .name == $title' >/dev/null
+
+  hub:
+    needs: release
+    uses: ./.github/workflows/cd.hub.yml
+    with:
+      tag: ${{ inputs.tag }}
+    secrets:
+      OCTOLAB_RELEASER_CLIENT_ID: ${{ secrets.OCTOLAB_RELEASER_CLIENT_ID }}
+      OCTOLAB_RELEASER_KEY: ${{ secrets.OCTOLAB_RELEASER_KEY }}
