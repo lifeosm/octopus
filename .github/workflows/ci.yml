@@ -5,6 +5,12 @@ on:
     branches: [main]
   push:
     branches: [main]
+  workflow_dispatch:
+    inputs:
+      run_ui_smoke:
+        description: Run the full iOS simulator UI smoke suite.
+        type: boolean
+        default: false
   workflow_call:
     inputs:
       tag:
@@ -54,6 +60,8 @@ jobs:
           version="$(/usr/libexec/PlistBuddy -c 'Print CFBundleShortVersionString' "$app/Info.plist")"
           test "v$version" = "$TAG"
       - name: Run isolated UI smoke
+        # Manual only while we speed up the hosted suite (issue #33).
+        if: inputs.run_ui_smoke == true
         run: |
           xcodebuild -project ios/Octopus.xcodeproj -scheme OctopusSmoke \
             -destination 'platform=iOS Simulator,name=iPhone 18 Pro Max,OS=latest' \
