@@ -18,7 +18,7 @@ TARGET=static SITE_URL=https://octopus.octolab.org/ npm --prefix docs run build
 SITE_URL=https://octopus.octolab.org/ npm --prefix docs run check
 ```
 
-For a Pages preview under a repository path, pass `BASE_PATH=/octopus` and `SITE_URL=https://octopot.github.io/octopus/` to both commands.
+For a Pages preview under a repository path, pass `BASE_PATH=/octopus` and `SITE_URL=https://lifeosm.github.io/octopus/` to both commands.
 
 ## Publish
 

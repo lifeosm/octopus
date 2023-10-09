@@ -4,9 +4,11 @@
 
 **See your health history on iPhone. Bring it to your Mac with indexit.**
 
-Octopus reads the HealthKit types you choose and shows how much history is visible for the period you choose. Browse sleep stages and nighttime vitals on your iPhone. Pair with an [indexit](https://github.com/octopot/indexit) receiver to send selected metrics over your local network.
+Octopus reads the HealthKit types you choose and shows how much history is visible for the period you choose. Browse sleep stages and nighttime vitals on your iPhone. Pair with an [indexit](https://github.com/lifeosm/indexit) receiver to send selected metrics over your local network.
 
 [Website and guide](https://octopus.octolab.org/) · [Local documentation preview](docs/README.md)
+
+Part of the [LifeOS](https://github.com/lifeosm) Data Governance series. Choose what leaves your iPhone and bring it directly to your Mac.
 
 ## Quick start
 
