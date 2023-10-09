@@ -26,8 +26,9 @@ for (const path of paths) {
   if (path && path !== "docs/") assert.ok(llms.includes(facts.markdown), `llms.txt missing ${path}`)
   for (const [tag] of html.matchAll(/<(?:a|link|img|script|source)\b[^>]*>/g)) {
     if (tag.includes('rel="preconnect"')) continue
-    const value = tag.match(/ (?:href|src)="([^"]+)"/)
+    const value = tag.match(/ (?:href|src|srcset)="([^"]+)"/i)
     if (!value) continue
+    // The static export's picture sources each name a single asset.
     const url = new URL(value[1].replaceAll('&amp;', '&'), canonical(path))
     if (url.origin !== new URL(canonical('')).origin) continue
     const target = decodeURIComponent(url.pathname)

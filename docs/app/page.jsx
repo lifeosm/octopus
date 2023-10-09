@@ -15,6 +15,15 @@ function Glyph({ name }) {
   return <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" strokeWidth="1.65" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">{glyphs[name]}</svg>
 }
 
+function PhoneScreen({ name, alt, sizes }) {
+  return (
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcSet={asset(`/art/${name}-dark.webp`)} />
+      <Image src={asset(`/art/${name}.webp`)} width={720} height={1565} sizes={sizes} alt={alt} />
+    </picture>
+  )
+}
+
 export default function Home() {
   return (
     <>
@@ -41,13 +50,16 @@ export default function Home() {
               <span className="step-icon"><Glyph name={step.icon} /></span>
               <h3>{step.title}</h3>
               <p>{step.text}</p>
+              <figure className="step-screen">
+                <PhoneScreen name={step.screen} alt={step.alt} sizes="218px" />
+              </figure>
             </article>
           ))}
         </div>
       </section>
       <section className="wrap example" aria-labelledby="example-title">
         <figure className="screen-preview">
-          <Image src={asset('/art/history-coverage.webp')} width={720} height={1565} sizes="(max-width: 760px) 250px, 278px" alt="Octopus shows an example history range, available weight and sleep, and an iOS access limit." />
+          <PhoneScreen name="history-coverage" sizes="(max-width: 760px) 240px, 278px" alt="Octopus shows an example history range, available weight and sleep, and an iOS access limit." />
           <figcaption>Octopus with example data</figcaption>
         </figure>
         <div className="example-copy">
