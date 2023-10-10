@@ -92,7 +92,6 @@ jobs:
         with:
           command: publish
           tag: ${{ inputs.tag }}
-          kind: app
           catalog-repository: ${{ matrix.owner }}/${{ matrix.repo }}
           notes-url: 'https://octopus.octolab.org/changelog/{tag}/'
           links: ${{ needs.links.outputs.links }}

@@ -98,7 +98,6 @@ jobs:
           command: check
           event-file: ${{ github.event_path }}
           tag: ${{ steps.release-note.outputs.tag }}
-          kind: app
           notes-url: 'https://octopus.octolab.org/changelog/{tag}/'
       # /hub:check:changelog
       - name: Pass the checked body to CD
