@@ -41,7 +41,7 @@ jobs:
       # hub:links begin
       # hub:link:changelog v1
       - name: Link OctoLab Changelog
-        uses: octomation/changelog-action@1cf1b8e90ee61ee4738d890470eeff6db8a1467d # v0.5.0
+        uses: octomation/changelog-action@76d4071177d0a99efe8cc3e584a1cac0d59d0aa5 # v0.6.0
         with:
           command: link
           tag: ${{ inputs.tag }}
@@ -51,7 +51,7 @@ jobs:
       # /hub:link:changelog
       # hub:link:personal-changelog v1
       - name: Link Kamil’s Changelog
-        uses: octomation/changelog-action@1cf1b8e90ee61ee4738d890470eeff6db8a1467d # v0.5.0
+        uses: octomation/changelog-action@76d4071177d0a99efe8cc3e584a1cac0d59d0aa5 # v0.6.0
         with:
           command: link
           tag: ${{ inputs.tag }}
@@ -88,7 +88,7 @@ jobs:
           owner: ${{ matrix.owner }}
           repositories: ${{ matrix.repo }}
       - name: Announce the stable release
-        uses: octomation/changelog-action@1cf1b8e90ee61ee4738d890470eeff6db8a1467d # v0.5.0
+        uses: octomation/changelog-action@76d4071177d0a99efe8cc3e584a1cac0d59d0aa5 # v0.6.0
         with:
           command: publish
           tag: ${{ inputs.tag }}
