@@ -3,6 +3,7 @@ export const site = {
   description: 'Choose which Apple Health records to read and bring selected history to indexit on your Mac.',
   repo: 'https://github.com/lifeosm/octopus',
   indexit: 'https://indexit.octolab.org/',
+  lifeos: 'https://lifeos.company/',
   lab: 'https://www.octolab.org/',
 }
 

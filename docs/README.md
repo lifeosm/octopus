@@ -28,8 +28,9 @@ The [Pages workflow](../.github/workflows/cd.docs.yml) builds pull requests with
 
 - `content/docs/` holds the guides. Match commands and button labels to the app and receiver.
 - `lib/site.mjs` holds navigation and URL construction. `lib/home.mjs` holds the landing copy and its Markdown twin.
-- `app/styles.css` holds the palette and responsive layout. Check desktop, mobile, light and dark when editing it.
-- `public/art/` holds the clay scene generated with GPT Images. The social thumbnail and mascot share its palette.
+- `app/styles.css` holds the Tactile Diorama palette, system-default light/dark tokens, and responsive layout. Check desktop, mobile, light and dark when editing it.
+- `app/components/` holds the interactive hero diorama, metric workbench, night sleep explorer, theme switcher, and Living Octopus companion.
+- `public/art/` holds the clay diorama hero and transparent mascot poses aligned with `design/mascot/`. The social thumbnail and mascot share its palette.
 
 Keep TypeScript 6.0.3 and Twoslash 0.3.9 together while Nextra 4.6.1 uses the synchronous Twoslash API. Revisit the pins when Nextra updates that integration.
 

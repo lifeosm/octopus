@@ -1,7 +1,9 @@
-import Link from 'next/link'
-import '@fontsource-variable/archivo'
+import '@fontsource-variable/fraunces'
+import '@fontsource-variable/fraunces/wght-italic.css'
+import '@fontsource-variable/plus-jakarta-sans'
 import '@fontsource-variable/jetbrains-mono'
-import { asset, canonical, site } from '../lib/site.mjs'
+import { canonical, site } from '../lib/site.mjs'
+import { SiteChrome } from './components/SiteChrome'
 import './styles.css'
 
 export const metadata = {
@@ -16,37 +18,16 @@ export const metadata = {
   twitter: { card: 'summary_large_image' },
 }
 
+const themeBootScript = `try{var t=localStorage.getItem('octopus-theme');if(t==='light'||t==='dark'){document.documentElement.dataset.theme=t;}}catch(e){}`
+
 export default function Root({ children }) {
   return (
-    <html lang="en">
+    <html lang="en" suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: themeBootScript }} />
+      </head>
       <body>
-        <a className="skip" href="#main">Skip to content</a>
-        <header className="topbar">
-          <div className="wrap top-inner">
-            <Link className="brand" href="/" aria-label="Octopus home">
-              <img src={asset('/icon.png')} width="34" height="34" alt="" />
-              Octopus
-            </Link>
-            <nav aria-label="Primary">
-              <Link href="/docs/">Guide</Link>
-              <Link href="/changelog/">Releases</Link>
-              <Link href="/docs/privacy/">Your data</Link>
-              <a href={site.repo}>GitHub <span aria-hidden="true">↗</span></a>
-            </nav>
-          </div>
-        </header>
-        <main id="main">{children}</main>
-        <footer className="footer">
-          <div className="wrap footer-inner">
-            <div><strong>Octopus</strong><p>An iPhone app for LifeOS from <a href={site.lab}>OctoLab</a>.</p></div>
-            <nav aria-label="Resources">
-              <Link href="/docs/support/">Support</Link>
-              <a href={site.indexit}>indexit</a>
-              <a href={asset('/index.md')}>Markdown</a>
-              <a href={asset('/llms.txt')}>For agents</a>
-            </nav>
-          </div>
-        </footer>
+        <SiteChrome>{children}</SiteChrome>
       </body>
     </html>
   )

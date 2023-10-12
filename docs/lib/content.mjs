@@ -18,7 +18,10 @@ export async function readContent(section, slug, extension) {
   if (!frontmatter) throw new Error(`Missing front matter in ${slug}`)
   const { title, description } = parse(frontmatter[1])
   if (!title || !description) throw new Error(`Missing guide metadata for ${slug}`)
-  return { title, description, body: frontmatter[2].trim() }
+  const body = frontmatter[2]
+    .trim()
+    .replace(/<GuideScreen\s+name="([^"]+)"\s+alt="([^"]+)"\s*\/>/g, (_, name, alt) => `![${alt}](${canonical(`art/${name}.webp`)})`)
+  return { title, description, body }
 }
 
 export function pageRecord(path, title, description) {
