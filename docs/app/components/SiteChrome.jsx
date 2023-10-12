@@ -218,6 +218,38 @@ function LivingOctopus() {
 function ChromeInner({ children }) {
   const pathname = usePathname() || '/'
   const barRef = useRef(null)
+  const headerRef = useRef(null)
+  const menuRef = useRef(null)
+  const [menuOpen, setMenuOpen] = useState(false)
+
+  useEffect(() => {
+    setMenuOpen(false)
+  }, [pathname])
+
+  useEffect(() => {
+    if (!menuOpen) return
+    const dismiss = event => {
+      if (!headerRef.current?.contains(event.target)) setMenuOpen(false)
+    }
+    const escape = event => {
+      if (event.key === 'Escape') {
+        setMenuOpen(false)
+        menuRef.current?.focus()
+      }
+    }
+    const desktop = window.matchMedia('(min-width: 981px)')
+    const close = () => setMenuOpen(false)
+    desktop.addEventListener('change', close)
+    document.addEventListener('pointerdown', dismiss)
+    document.addEventListener('focusin', dismiss)
+    document.addEventListener('keydown', escape)
+    return () => {
+      desktop.removeEventListener('change', close)
+      document.removeEventListener('pointerdown', dismiss)
+      document.removeEventListener('focusin', dismiss)
+      document.removeEventListener('keydown', escape)
+    }
+  }, [menuOpen])
 
   useEffect(() => {
     const update = () => {
@@ -267,7 +299,13 @@ function ChromeInner({ children }) {
     <>
       <div className="scroll-progress" ref={barRef} aria-hidden="true" />
       <a className="skip" href="#main">Skip to content</a>
-      <header className="site-header">
+      <header
+        ref={headerRef}
+        className="site-header"
+        onClick={event => {
+          if (event.target.closest('a')) setMenuOpen(false)
+        }}
+      >
         <div className="wrap nav-inner">
           <div className="brand-group">
             <Link className="brand" href="/" aria-label="Octopus home">
@@ -276,7 +314,20 @@ function ChromeInner({ children }) {
             </Link>
             <a className="brand-pill" href={site.lifeos}>for LifeOS</a>
           </div>
-          <nav className="nav-links" aria-label="Primary">
+          <button
+            ref={menuRef}
+            className="menu-toggle"
+            type="button"
+            aria-label="Menu"
+            aria-expanded={menuOpen}
+            aria-controls="primary-nav"
+            onClick={() => setMenuOpen(open => !open)}
+          >
+            <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true">
+              <path d={menuOpen ? 'M5 5L19 19M19 5L5 19' : 'M3 5H21M3 12H21M3 19H21'} stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
+            </svg>
+          </button>
+          <nav id="primary-nav" className="nav-links" aria-label="Primary">
             <Link className={isHome ? 'active' : undefined} href="/">Overview</Link>
             <Link className={isDocs ? 'active' : undefined} href="/docs/get-started/">Guide</Link>
             <Link className={isSync ? 'active' : undefined} href="/docs/sync/">Sync</Link>

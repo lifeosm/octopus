@@ -3,8 +3,10 @@
 import { useState } from 'react'
 import { asset } from '../../lib/site.mjs'
 
-const TRACK_X = 68
-const TRACK_WIDTH = 560
+// Scale the timeline horizontally while keeping labels and markers at their natural size.
+const TRACK_X = 18
+const TRACK_WIDTH = 78
+const trackPosition = pct => `${TRACK_X + (pct / 100) * TRACK_WIDTH}%`
 
 // Single source of truth for both SVG stage blocks and slider cursor/readout
 const SEGMENTS = [
@@ -27,7 +29,7 @@ function formatNightTime(pct) {
 export function NightExplorer() {
   const [value, setValue] = useState(24)
   const stage = SEGMENTS.find(s => value >= s.start && (value < s.end || (s.end === 100 && value === 100))) || SEGMENTS[0]
-  const cursorX = TRACK_X + (value / 100) * TRACK_WIDTH
+  const cursorX = trackPosition(value)
   const timeLabel = formatNightTime(value)
 
   return (
@@ -44,25 +46,25 @@ export function NightExplorer() {
       </div>
 
       <div>
-        <svg className="stage-svg" viewBox="0 0 650 185" role="img" aria-label="Example night sleep stages timeline">
+        <svg className="stage-svg" role="img" aria-label="Example night sleep stages timeline">
           <g stroke="var(--line-strong)" strokeDasharray="4 4" opacity="0.6">
-            <line x1="60" y1="28" x2="632" y2="28" />
-            <line x1="60" y1="70" x2="632" y2="70" />
-            <line x1="60" y1="112" x2="632" y2="112" />
-            <line x1="60" y1="154" x2="632" y2="154" />
+            <line x1="16%" y1="28" x2="98%" y2="28" />
+            <line x1="16%" y1="70" x2="98%" y2="70" />
+            <line x1="16%" y1="112" x2="98%" y2="112" />
+            <line x1="16%" y1="154" x2="98%" y2="154" />
           </g>
           <g fill="var(--muted)" fontFamily="var(--mono)" fontSize="11">
-            <text x="4" y="32">Awake</text>
-            <text x="4" y="74">REM</text>
-            <text x="4" y="116">Core</text>
-            <text x="4" y="158">Deep</text>
+            <text x="0" y="32">Awake</text>
+            <text x="0" y="74">REM</text>
+            <text x="0" y="116">Core</text>
+            <text x="0" y="158">Deep</text>
           </g>
           {SEGMENTS.map(seg => (
             <rect
               key={`${seg.start}-${seg.end}`}
-              x={TRACK_X + (seg.start / 100) * TRACK_WIDTH}
+              x={trackPosition(seg.start)}
               y={seg.y - 12}
-              width={((seg.end - seg.start) / 100) * TRACK_WIDTH}
+              width={`${((seg.end - seg.start) / 100) * TRACK_WIDTH}%`}
               height={24}
               rx="8"
               fill={seg.color}
