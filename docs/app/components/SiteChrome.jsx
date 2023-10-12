@@ -2,7 +2,7 @@
 
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { asset, site } from '../../lib/site.mjs'
 import { ThemeProvider, useTheme } from './ThemeContext'
 
@@ -218,6 +218,9 @@ function LivingOctopus() {
 function ChromeInner({ children }) {
   const pathname = usePathname() || '/'
   const barRef = useRef(null)
+  const pageRef = useRef(null)
+  const scrollPositions = useRef(new Map())
+  const returningTo = useRef(null)
   const headerRef = useRef(null)
   const menuRef = useRef(null)
   const [menuOpen, setMenuOpen] = useState(false)
@@ -251,16 +254,50 @@ function ChromeInner({ children }) {
     }
   }, [menuOpen])
 
-  useEffect(() => {
-    const update = () => {
-      const max = document.documentElement.scrollHeight - window.innerHeight
-      if (barRef.current) {
-        barRef.current.style.width = max > 0 ? `${Math.min(100, (window.scrollY / max) * 100)}%` : '0%'
-      }
+  useLayoutEffect(() => {
+    const page = pageRef.current
+    // Next handles window scrolling. Keep the mobile scroll region in sync with history.
+    const currentPath = window.location.pathname
+    let scroller = document.documentElement
+    const selectScroller = () => {
+      scroller = getComputedStyle(page).overflowY === 'auto' ? page : document.documentElement
+      if (scroller === page) page.tabIndex = 0
+      else page.removeAttribute('tabindex')
     }
+    selectScroller()
+    // Capture before the router commits the new pathname.
+    const onPopState = () => {
+      returningTo.current = window.location.pathname
+    }
+    const restored = returningTo.current === currentPath
+      ? scrollPositions.current.get(pathname)
+      : undefined
+    returningTo.current = null
+    if (scroller === page && (restored !== undefined || !window.location.hash)) {
+      page.scrollTo({ top: restored ?? 0, behavior: 'instant' })
+    }
+    const update = () => {
+      if (window.location.pathname !== currentPath) return
+      if (scroller === page) scrollPositions.current.set(pathname, page.scrollTop)
+      const max = scroller.scrollHeight - scroller.clientHeight
+      const fraction = max > 0 ? Math.max(0, Math.min(1, scroller.scrollTop / max)) : 0
+      if (barRef.current) barRef.current.style.width = `${fraction * 100}%`
+    }
+    const onResize = () => {
+      selectScroller()
+      update()
+    }
+    window.addEventListener('popstate', onPopState, true)
     window.addEventListener('scroll', update, { passive: true })
+    page.addEventListener('scroll', update, { passive: true })
+    window.addEventListener('resize', onResize)
     update()
-    return () => window.removeEventListener('scroll', update)
+    return () => {
+      window.removeEventListener('popstate', onPopState, true)
+      window.removeEventListener('scroll', update)
+      page.removeEventListener('scroll', update)
+      window.removeEventListener('resize', onResize)
+    }
   }, [pathname])
 
   useEffect(() => {
@@ -338,22 +375,24 @@ function ChromeInner({ children }) {
           </nav>
         </div>
       </header>
-      <main id="main">{children}</main>
-      <footer className="site-footer">
-        <div className="wrap footer-inner">
-          <div>
-            <strong>Octopus</strong> · Tactile iPhone companion for <a href={site.lifeos}>LifeOS</a> from <a href={site.lab}>OctoLab</a>.
+      <div className="page-scroll" ref={pageRef} role="region" aria-label="Page content">
+        <main id="main">{children}</main>
+        <footer className="site-footer">
+          <div className="wrap footer-inner">
+            <div>
+              <strong>Octopus</strong> · Tactile iPhone companion for <a href={site.lifeos}>LifeOS</a> from <a href={site.lab}>OctoLab</a>.
+            </div>
+            <nav className="footer-links" aria-label="Resources">
+              <Link href="/docs/support/">Support</Link>
+              <a href={site.indexit}>indexit</a>
+              <a href={site.lifeos}>LifeOS</a>
+              <a href={asset('/index.md')}>Markdown</a>
+              <a href={asset('/llms.txt')}>For agents</a>
+            </nav>
           </div>
-          <nav className="footer-links" aria-label="Resources">
-            <Link href="/docs/support/">Support</Link>
-            <a href={site.indexit}>indexit</a>
-            <a href={site.lifeos}>LifeOS</a>
-            <a href={asset('/index.md')}>Markdown</a>
-            <a href={asset('/llms.txt')}>For agents</a>
-          </nav>
-        </div>
-      </footer>
-      <LivingOctopus />
+        </footer>
+        <LivingOctopus />
+      </div>
     </>
   )
 }
